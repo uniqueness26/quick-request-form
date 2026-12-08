@@ -1114,7 +1114,7 @@
       row.className = "supply-item" + (flagged ? " flagged" : "");
       var left = document.createElement("div");
       var b = document.createElement("b"); b.textContent = s.name;
-      var sm = document.createElement("small"); sm.textContent = "If low, the cart gets: " + s.pick;
+      var sm = document.createElement("small"); sm.textContent = "If low, the cart gets: " + s.name;
       left.appendChild(b); left.appendChild(sm);
       var sel = document.createElement("select");
       sel.setAttribute("aria-label", s.name + " — how much is left");
@@ -1160,7 +1160,7 @@
     currentCart.forEach(function(c){
       var li = document.createElement("li");
       var q = document.createElement("span"); q.className = "qty"; q.textContent = "×" + c.qty;
-      var sp = document.createElement("span"); sp.textContent = c.pick;
+      var sp = document.createElement("span"); sp.textContent = c.item;
       li.appendChild(q); li.appendChild(sp); list.appendChild(li);
     });
     if(empty) empty.style.display = currentCart.length ? "none" : "";
@@ -1326,7 +1326,7 @@
       cartUl.innerHTML = "";
       currentCart.forEach(function(c){
         var li = document.createElement("li");
-        li.textContent = "×" + c.qty + " " + c.pick + " (" + c.item + ")";
+        li.textContent = "×" + c.qty + " " + c.item;
         cartUl.appendChild(li);
       });
       var ch = document.getElementById("emCartHouse");
