@@ -28,6 +28,7 @@
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
   .wrap{max-width:1060px;margin:0 auto;padding:14px 16px 32px}
+  #requesterView{max-width:640px;margin:0 auto}
   .eyebrow{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
   .eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);display:inline-block}
   .head-row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 18px}
@@ -77,9 +78,9 @@
 
   input[type="text"],input[type="number"],input[type="date"],input[type="datetime-local"],textarea,select{
     width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
-    border-radius:11px;padding:10px 12px;font-size:15px;font-family:inherit;font-weight:600;line-height:1.35;color-scheme:light dark;
+    border-radius:11px;padding:13px 14px;font-size:16px;font-family:inherit;font-weight:600;line-height:1.35;color-scheme:light dark;min-height:52px;
   }
-  textarea{min-height:52px;resize:vertical}
+  textarea{min-height:64px;resize:vertical}
   textarea.tall{min-height:110px}
   input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
   input::placeholder,textarea::placeholder{color:var(--ink-3);font-weight:500}
@@ -102,9 +103,11 @@
   .item-row .r2{display:grid;grid-template-columns:64px 1fr 1fr;gap:8px}
   .item-row input,.item-row select{padding:10px 11px;font-size:15px;border-radius:10px}
   .item-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .item-row label{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);display:block;margin:10px 0 5px}
+  .item-row .xi-what,.item-row .xi-details{margin:0}
   .item-head b{font-size:13px;font-weight:800;color:var(--ink-2)}
   .rm{appearance:none;border:0;background:none;color:var(--red);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:6px}
-  .add-item{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--accent);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;min-height:44px}
+  .add-item{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--accent);border-radius:999px;padding:12px 16px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;min-height:52px;width:100%}
 
   /* Priority chips */
   .chip.p-high.selected{background:var(--red);border-color:var(--red);color:#fff}
@@ -116,7 +119,7 @@
   .room-meta{font-size:13px;color:var(--ink-2);font-weight:700;line-height:1.45;margin:0 0 10px}
   .room-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   @media(max-width:420px){.room-grid{grid-template-columns:1fr}}
-  .room{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:11px 12px;font-family:inherit;cursor:pointer;text-align:left;min-height:44px}
+  .room{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:11px 12px;font-family:inherit;cursor:pointer;text-align:left;min-height:52px}
   .room:active{transform:scale(.98)}
   .room b{display:block;font-size:14px;font-weight:800;line-height:1.25}
   .room small{display:block;font-size:12.5px;color:var(--ink-3);font-weight:600;margin-top:2px;line-height:1.3}
@@ -126,13 +129,13 @@
   /* Searchable pickers — compact at 20+ entries */
   .picker{position:relative}
   .picker-field{position:relative}
-  .picker-field input{padding-right:56px}
-  .picker-caret{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:46px;height:42px;border:0;background:var(--accent-soft);color:var(--accent);border-radius:10px;font-size:21px;font-weight:800;cursor:pointer;display:grid;place-items:center;line-height:1}
+  .picker-field input{padding-right:66px}
+  .picker-caret{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:52px;height:52px;border:0;background:var(--accent-soft);color:var(--accent);border-radius:10px;font-size:21px;font-weight:800;cursor:pointer;display:grid;place-items:center;line-height:1}
   .picker-caret:active{transform:translateY(-50%) scale(.96)}
   .picker-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3);font-weight:700;line-height:1.4;margin-top:7px}
   .picker-meta b{color:var(--accent);font-weight:800}
   .picker-list{position:absolute;left:0;right:0;top:calc(100% + 2px);z-index:40;max-height:264px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border:1.5px solid var(--accent);border-radius:14px;box-shadow:0 18px 40px rgba(21,33,27,.22);padding:6px}
-  .picker-option{appearance:none;width:100%;border:0;background:transparent;color:var(--ink);border-radius:10px;padding:12px 12px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;line-height:1.3}
+  .picker-option{appearance:none;width:100%;border:0;background:transparent;color:var(--ink);border-radius:10px;padding:12px 12px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;line-height:1.3}
   .picker-option small{color:var(--ink-3);font-weight:600;font-size:12.5px;text-align:right;flex:0 0 auto}
   .picker-option:hover,.picker-option:focus-visible{background:var(--accent-soft);outline:none}
   .picker-option.selected{background:var(--accent);color:var(--accent-ink)}
@@ -157,7 +160,7 @@
   .supply-item{display:grid;grid-template-columns:1fr 176px;gap:8px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 11px;margin-bottom:8px}
   .supply-item b{font-size:14.5px;font-weight:800;line-height:1.25}
   .supply-item small{display:block;font-size:12px;color:var(--ink-3);font-weight:600;margin-top:1px;line-height:1.3}
-  .supply-item select{padding:9px 10px;font-size:14px}
+  .supply-item select{padding:12px 10px;font-size:16px;min-height:52px}
   .supply-item.flagged{border-color:var(--amber);background:var(--amber-soft)}
   @media(max-width:480px){.supply-item{grid-template-columns:1fr}}
 
@@ -174,7 +177,7 @@
   .photo-panel h4{margin:0 0 3px;font-family:"Sora",sans-serif;font-size:14.5px}
   .photo-panel p{margin:0 0 10px;font-size:12.5px;color:var(--ink-2);line-height:1.4}
   .photo-panel label.plabel{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:5px}
-  .photo-btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:10px 14px;font-size:13.5px;font-weight:800;cursor:pointer;min-height:44px}
+  .photo-btn{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:12px 14px;font-size:14.5px;font-weight:800;cursor:pointer;min-height:52px;width:100%}
   .photo-panel.damage .photo-btn{border-color:var(--red);background:var(--red-soft);color:var(--red)}
   .thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .thumbs:empty{margin-top:0}
@@ -193,7 +196,7 @@
   .cart-empty{font-size:13.5px;color:var(--ink-3);margin-top:10px;line-height:1.45}
   .cart-status{margin-top:12px;background:var(--amber-soft);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45}
 
-  .submit{width:100%;appearance:none;border:0;background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:14px;font-family:"Sora",sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:0;box-shadow:0 10px 22px rgba(23,97,67,.22)}
+  .submit{width:100%;appearance:none;border:0;background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:14px;min-height:56px;font-family:"Sora",sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:0;box-shadow:0 10px 22px rgba(23,97,67,.22)}
   .submit:active{transform:scale(.99)}
   .submit:disabled{opacity:.65;cursor:wait;box-shadow:none;transform:none}
   .send-fail{margin-top:20px;border:1.5px solid var(--red);background:var(--red-soft);border-radius:16px;padding:18px;scroll-margin-top:14px}
@@ -216,7 +219,7 @@
   .bullets b{font-weight:800;flex:0 0 auto}
   .bullets .wrap-txt{overflow-wrap:anywhere}
   .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .btn{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:11px 16px;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;min-height:44px}
+  .btn{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:11px 16px;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;min-height:52px}
   .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   .btn:active{transform:scale(.97)}
   .output pre{white-space:pre-wrap;word-break:break-word;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.55;margin:0;color:var(--ink)}
@@ -274,6 +277,33 @@
   .owner-appr h3{margin:0 0 3px;font-family:"Sora",sans-serif;font-size:17px}
   .owner-appr p{margin:0 0 12px;font-size:13.5px;color:var(--ink-2);line-height:1.45}
 
+  /* Accordion sections — whole map visible, one open at a time */
+  .acc{border:2px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden;min-width:0}
+  .acc.open{border-color:var(--accent)}
+  .acc-head{width:100%;appearance:none;border:0;background:var(--surface);color:var(--ink);padding:14px 16px;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:11px;text-align:left;min-height:60px}
+  .acc.open .acc-head{background:var(--accent-soft)}
+  .acc-num{width:28px;height:28px;flex:0 0 28px;border-radius:50%;border:2px solid var(--ink-3);color:var(--ink-2);display:grid;place-items:center;font-family:"Sora",sans-serif;font-size:13px;font-weight:700;background:var(--surface)}
+  .acc.done .acc-num{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .acc-titles{flex:1;min-width:0}
+  .acc-titles b{font-family:"Sora",sans-serif;font-size:16.5px;font-weight:700;display:block;line-height:1.2}
+  .acc-titles small{font-size:12.5px;color:var(--ink-2);font-weight:600;display:block;margin-top:1px;line-height:1.3}
+  .acc-state{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .acc-check{display:none;font-size:13px;font-weight:800;color:var(--accent);white-space:nowrap}
+  .acc.done .acc-check{display:inline}
+  .here-tag{display:none;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:4px 9px;white-space:nowrap}
+  .acc.open .here-tag{display:inline-block}
+  .acc-chev{font-size:19px;color:var(--accent);font-weight:800;flex:0 0 auto}
+  .acc-body{padding:6px 14px 14px;display:flex;flex-direction:column;gap:12px}
+  .acc-body .line{width:100%}
+  .photo-panels.one{grid-template-columns:1fr}
+  .submitted-when{font-size:15px;font-weight:800;color:var(--ink);margin:0 0 10px}
+
+  /* Sticky submit bar — always in reach, outside the accordion */
+  .submit-bar{position:sticky;bottom:0;z-index:60;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;box-shadow:0 -6px 24px rgba(21,33,27,.10);padding:12px 14px calc(12px + env(safe-area-inset-bottom));margin-top:12px}
+  .submit-bar .error{margin:0 0 10px}
+  .submit-bar .error:empty{display:none}
+  .submit-note{font-size:12.5px;color:var(--ink-3);text-align:center;margin:8px 0 0;line-height:1.4}
+
   footer{margin-top:26px;text-align:center;font-size:13px;color:var(--ink-3);line-height:1.5;padding:0 8px}
   @media(max-width:420px){
     .sheet{padding:10px}
@@ -292,24 +322,29 @@
   <div class="head-row">
     <div>
       <h1>Quick request. <span>All on one screen.</span></h1>
-      <p class="lede">Tap the <strong>house</strong>, tap your <strong>name</strong> — everything after that is <strong>pre-filled dropdowns</strong>, no typing. Supply counts, damage, and photos, done on your phone in about a minute.</p>
+      <p class="lede">Tap your <strong>house</strong>, tap your <strong>name</strong>, then say what you need — about a minute.</p>
     </div>
     <div class="progress" aria-live="polite">
       <div class="bar"><i id="progBar"></i></div>
-      <b id="progText">0 of 5 required lines done</b>
+      <b id="progText">0 of 4 sections done</b>
       <span>· ~1 min</span>
     </div>
   </div>
-
   <form id="fastForm" novalidate>
   <div class="sheet">
-
+    <section class="acc fullrow" id="accInfo">
+      <button type="button" class="acc-head" aria-expanded="false">
+        <span class="acc-num">1</span>
+        <span class="acc-titles"><b>Your info</b><small>House, name, role</small></span>
+        <span class="acc-state"><span class="here-tag">You are here</span><span class="acc-check">✓ Done</span><span class="acc-chev">▾</span></span>
+      </button>
+      <div class="acc-body hidden">
     <!-- LINE 1 · PROPERTY -->
     <section class="line" id="line-property">
       <div class="num">1</div>
       <div class="line-body">
         <div class="line-label">1 · Property <span class="tick">✓ done</span></div>
-        <div class="line-title">Which house? <small>— tap to pick</small></div>
+        <div class="line-title">Which house?</div>
         <div class="picker" id="propertyPicker">
           <div class="picker-field">
             <input type="text" id="propertySelect" placeholder="Type to search houses…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="propertyList" aria-autocomplete="list" aria-label="Property — type to search" />
@@ -320,13 +355,12 @@
         </div>
       </div>
     </section>
-
     <!-- LINE 2 · NAME (single field) -->
     <section class="line" id="line-name">
       <div class="num">2</div>
       <div class="line-body">
         <div class="line-label">2 · Name <span class="tick">✓ done</span></div>
-        <div class="line-title">Your name <small>— tap to pick</small></div>
+        <div class="line-title">Your name</div>
         <div class="picker" id="namePicker">
           <div class="picker-field">
             <input type="text" id="nameInput" placeholder="Type to search names…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="nameList" aria-autocomplete="list" />
@@ -337,7 +371,7 @@
         </div>
         <p class="hint hidden" id="autoHint"></p>
         <div style="margin-top:10px">
-          <label for="roleSelect" style="font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:5px">I am — set by your name, change only if needed</label>
+          <label for="roleSelect" style="font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:5px">I am</label>
           <select id="roleSelect" aria-label="Role">
             <option value="Housekeeping" selected>Housekeeping — Cleaning &amp; linen</option>
             <option value="Maintenance">Maintenance — Repairs &amp; fixes</option>
@@ -346,13 +380,22 @@
         </div>
       </div>
     </section>
+      </div>
+    </section>
 
+    <section class="acc fullrow" id="accNeed">
+      <button type="button" class="acc-head" aria-expanded="false">
+        <span class="acc-num">2</span>
+        <span class="acc-titles"><b>What you need</b><small>One item — or more</small></span>
+        <span class="acc-state"><span class="here-tag">You are here</span><span class="acc-check">✓ Done</span><span class="acc-chev">▾</span></span>
+      </button>
+      <div class="acc-body hidden">
     <!-- LINE 4 · CATEGORY -->
     <section class="line" id="line-category">
       <div class="num">3</div>
       <div class="line-body">
         <div class="line-label">3 · Category <span class="tick">✓ done</span></div>
-        <div class="line-title">What is it about? <small>— dropdown</small></div>
+        <div class="line-title">What is it about?</div>
         <select id="topicSelect" aria-label="Category">
           <option value="">▾ Tap to choose…</option>
           <option value="Linen">Linen</option>
@@ -363,23 +406,27 @@
           <option value="Other">Other</option>
         </select>
         <div id="subtypeWrap" class="hidden" style="margin-top:10px">
-          <div class="need-label" style="margin-top:0">Exact kind — dropdown <span style="font-weight:600;color:var(--ink-3)">(optional)</span></div>
+          <div class="need-label" style="margin-top:0">Exact kind <span style="font-weight:600;color:var(--ink-3)">(optional)</span></div>
           <select id="subtypeSelect" aria-label="Sub-type"><option value="">▾ Any / not sure</option></select>
         </div>
-        <p class="supply-jump hidden" id="supplyJump">This is a supply request — the <b>separate Supply Form</b> (rooms &amp; items for this house) is open below the quick lines. <button type="button" class="linklike" id="supplyJumpBtn">Jump to the Supply Form ↓</button></p>
+        <p class="supply-jump hidden" id="supplyJump">Supply request — the <b>Supplies</b> section is open for you. <button type="button" class="linklike" id="supplyJumpBtn">Go to Supplies ↓</button></p>
       </div>
     </section>
-
     <!-- LINE 5 · WHAT I NEED -->
     <section class="line" id="line-what">
       <div class="num">4</div>
       <div class="line-body">
         <div class="line-label">4 · What I need <span class="tick">✓ done</span></div>
-        <div class="line-title">One short line <small>— or skip it and use the sections below</small></div>
+        <div class="line-title">What do you need?</div>
         <textarea id="requestText" rows="2" placeholder="Example: Broken lamp repair — $50."></textarea>
+        <div style="margin-top:10px">
+          <label for="itemDetails" style="font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:5px">Details — anything specific?</label>
+          <textarea id="itemDetails" rows="2" placeholder="Example: It's the tall lamp by the couch"></textarea>
+        </div>
       </div>
     </section>
-
+    <div id="extraItems"></div>
+    <button type="button" class="add-item" id="addItemBtn">+ Add another item</button>
     <!-- LINE 6 · PRIORITY + NEEDED BY -->
     <section class="line" id="line-priority">
       <div class="num">5</div>
@@ -392,54 +439,38 @@
         </div>
       </div>
     </section>
-
     <!-- LINE 7 · COST -->
     <section class="line" id="line-cost">
       <div class="num">6</div>
       <div class="line-body">
         <div class="line-label">6 · Cost · optional</div>
-        <div class="line-title">Costs money? <small>— or leave blank</small></div>
+        <div class="line-title">Costs money?</div>
         <div class="money-wrap"><span>$</span><input type="number" id="amountInput" inputmode="decimal" min="0" step="1" placeholder="0" /></div>
         <p class="hint"><b>House rule:</b> money needs approval <b>before</b> it happens.</p>
       </div>
     </section>
-
-    <!-- YOUR CHOICES — highlighted summary, fills the 8th box -->
-    <div class="choices-box" aria-live="polite">
-      <h3>✓ Your choices — highlighted</h3>
-      <p>Everything you pick shows here, so you can check it before you submit.</p>
-      <div class="choice-pills" id="choicePills">
-        <span class="choice-pill" data-k="property">House: —</span>
-        <span class="choice-pill" data-k="name">Name: —</span>
-        <span class="choice-pill" data-k="topic">Category: —</span>
-        <span class="choice-pill" data-k="subtype">Kind: —</span>
-        <span class="choice-pill" data-k="priority">Priority: —</span>
-        <span class="choice-pill" data-k="urgency">Needed: —</span>
-      </div>
-    </div>
-
     <!-- DETAILED (secondary, collapsed) -->
     <button type="button" class="detail-toggle fullrow" id="detailToggle" aria-expanded="false" aria-controls="detailPanel">
       <span><b>Something detailed happened? Use the detailed form</b>
-      <small>Full story for incidents. Rooms &amp; items are in the Supply Form below.</small></span>
+      <small>Full story for incidents.</small></span>
       <span class="chev" id="detailChev">+</span>
     </button>
 
     <div class="detail-panel hidden fullrow" id="detailPanel">
       <div class="d-label" style="margin-top:12px">What happened — the full story</div>
-      <textarea class="tall" id="detailWhat" placeholder="What happened, when you found it, and what state things are in now. Take your time here — this is the long version."></textarea>
-      <p class="hint">Sending below includes this story with your request. Rooms and items are handled in the separate Supply Form below — opening the detailed form opens that too.</p>
+      <textarea class="tall" id="detailWhat" placeholder="Example: Found water under the kitchen sink this morning — the cabinet floor is soaked."></textarea>
     </div>
+      </div>
+    </section>
 
-    <!-- SUPPLY FORM — a separate section, not part of the six quick lines -->
-    <div class="supply-zone fullrow" id="supplyZone">
-      <button type="button" class="supply-toggle" id="supplyToggle" aria-expanded="false" aria-controls="supplyPanel">
-        <span><b>Supply Form — separate</b>
-        <small>Supply counts &amp; rooms for the house in Box 1. One dropdown per item — nothing to type.</small></span>
-        <span class="chev" id="supplyChev">+</span>
+    <section class="acc fullrow" id="supplyZone">
+      <button type="button" class="acc-head" aria-expanded="false">
+        <span class="acc-num">3</span>
+        <span class="acc-titles"><b>Supplies</b><small>Counts, specifics, supplies photos, cart</small></span>
+        <span class="acc-state"><span class="here-tag">You are here</span><span class="acc-check">✓ Done</span><span class="acc-chev">▾</span></span>
       </button>
-      <div class="supply-panel hidden" id="supplyPanel">
-        <div class="supply-headband">Supply Form for: <b id="supplyForHouse">pick a house on Line 1 first</b></div>
+      <div class="acc-body hidden">
+<div class="supply-headband">Supply Form for: <b id="supplyForHouse">pick a house on Line 1 first</b></div>
 
         <div class="d-label">Rooms at this house — tap the exact room</div>
         <div id="roomInventory"></div>
@@ -448,30 +479,47 @@
         <div class="d-label">Supply counts — one dropdown per item</div>
         <div id="supplyChecklist"></div>
         <div class="pair" style="margin-top:2px">
-          <div><label for="otherItemName">Something else needed? — only if it's not listed</label><input type="text" id="otherItemName" placeholder="Type it here" /></div>
+          <div><label for="otherItemName">Something else needed?</label><input type="text" id="otherItemName" placeholder="Example: Dish rack" /></div>
           <div><label for="otherItemQty">How many</label><select id="otherItemQty"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
         </div>
-
-        <p class="hint">Counts travel with your request as <b>Supply Form</b> lines. Anything marked <b>Low</b> or <b>Out</b> also lands in the Walmart ready cart below. Priority and urgency still come from Box 5 above.</p>
-      </div>
-    </div>
-
-    <!-- PHOTOS — supplies, property, and damage kept in separate panels -->
-    <div class="photo-zone fullrow" id="photoZone">
-      <h3>Photos — supplies, property, and damage stay separate</h3>
-      <p class="pz-sub">Three boxes, never mixed: supply photos in one, property photos in another, damage photos in the third — so Nestled can see at a glance which is which.</p>
-      <div class="photo-panels">
-        <div class="photo-panel" id="suppliesPanel">
+        <div class="d-label" style="margin-top:14px">Anything specific about the supplies?</div>
+        <textarea id="supplyNotes" rows="2" placeholder="Example: Only one spare roll left in the hall closet"></textarea>
+        <div class="photo-panels one" style="margin-top:4px">
+<div class="photo-panel" id="suppliesPanel">
           <h4>Supplies Photos</h4>
-          <p>Empty shelves, what's left, labels — anything that shows what needs restocking.</p>
+          <p>Empty shelves, what's left, labels.</p>
           <label class="photo-btn" for="supplyPhotoInput">+ Add supplies photos</label>
           <input type="file" id="supplyPhotoInput" accept="image/*" multiple class="hidden" />
           <div class="thumbs" id="supplyThumbs"></div>
           <div class="photo-count" id="supplyPhotoCount"></div>
         </div>
+        </div>
+    <!-- WALMART READY CART — fills itself from Low / Out marks -->
+    <div class="cart-zone fullrow" id="cartZone">
+      <h3>Walmart ready cart — <span id="cartForHouse">your house</span></h3>
+      <p class="cz-sub">One cart per house, from your Low / Out marks.</p>
+      <ul class="cart-list" id="cartList"></ul>
+      <p class="cart-empty" id="cartEmpty">Nothing flagged yet. Mark any supply <b>Low</b> or <b>Out</b> in the Supply Form and it lands here automatically.</p>
+      <div class="cart-status" id="cartStatus">Nothing is ordered from this form. The cart waits for Nestled's approval — approving the request releases this cart to be ordered for pickup or delivery, so it arrives before the next guest.</div>
+    </div>
+      </div>
+    </section>
+
+    <section class="acc fullrow" id="accPhotos">
+      <button type="button" class="acc-head" aria-expanded="false">
+        <span class="acc-num">4</span>
+        <span class="acc-titles"><b>Photos &amp; damage</b><small>Property photos and damage</small></span>
+        <span class="acc-state"><span class="here-tag">You are here</span><span class="acc-check">✓ Done</span><span class="acc-chev">▾</span></span>
+      </button>
+      <div class="acc-body hidden">
+    <!-- PHOTOS — supplies, property, and damage kept in separate panels -->
+    <div class="photo-zone fullrow" id="photoZone">
+      <h3>Property &amp; damage photos</h3>
+      <p class="pz-sub">Property photos in one box, damage photos in the other — never mixed.</p>
+      <div class="photo-panels">
         <div class="photo-panel property" id="propertyPanel">
           <h4>Property Photos</h4>
-          <p>The finished clean — rooms as they look now, ready for the next guest. Not supplies, not damage.</p>
+          <p>The finished clean — rooms as they look now.</p>
           <label class="photo-btn" for="propertyPhotoInput">+ Add property photos</label>
           <input type="file" id="propertyPhotoInput" accept="image/*" multiple class="hidden" />
           <div class="thumbs" id="propertyThumbs"></div>
@@ -479,7 +527,7 @@
         </div>
         <div class="photo-panel damage" id="damagePanel">
           <h4>Damage Photos</h4>
-          <p>Damage only — stains, breaks, leaks. Pick what and where from the dropdowns, then add the photos.</p>
+          <p>Damage only — stains, breaks, leaks.</p>
           <div class="pair" style="margin-bottom:10px">
             <div><label for="damageType">What kind</label><select id="damageType"><option value="">▾ Choose…</option><option>Stain</option><option>Broken item</option><option>Crack or chip</option><option>Wall / paint damage</option><option>Leak / water</option><option>Appliance not working</option><option>Other damage</option></select></div>
             <div><label for="damageSeverity">How bad</label><select id="damageSeverity"><option value="">▾ Choose…</option><option>Can wait</option><option>Fix before next guest</option><option>Urgent — affects the stay</option></select></div>
@@ -492,31 +540,33 @@
         </div>
       </div>
     </div>
+      </div>
+    </section>
 
-    <!-- WALMART READY CART — fills itself from Low / Out marks -->
-    <div class="cart-zone fullrow" id="cartZone">
-      <h3>Walmart ready cart — <span id="cartForHouse">your house</span></h3>
-      <p class="cz-sub">One running cart per house, built from this report. Economical store brands only — no name brands.</p>
-      <ul class="cart-list" id="cartList"></ul>
-      <p class="cart-empty" id="cartEmpty">Nothing flagged yet. Mark any supply <b>Low</b> or <b>Out</b> in the Supply Form and it lands here automatically.</p>
-      <div class="cart-status" id="cartStatus">Nothing is ordered from this form. The cart waits for Nestled's approval — approving the request releases this cart to be ordered for pickup or delivery, so it arrives before the next guest.</div>
+    <!-- YOUR CHOICES — highlighted summary, fills the 8th box -->
+    <div class="choices-box" aria-live="polite">
+      <h3>✓ Your choices — highlighted</h3>
+      <p>Check your picks before you send.</p>
+      <div class="choice-pills" id="choicePills">
+        <span class="choice-pill" data-k="property">House: —</span>
+        <span class="choice-pill" data-k="name">Name: —</span>
+        <span class="choice-pill" data-k="topic">Category: —</span>
+        <span class="choice-pill" data-k="subtype">Kind: —</span>
+        <span class="choice-pill" data-k="priority">Priority: —</span>
+        <span class="choice-pill" data-k="urgency">Needed: —</span>
+      </div>
     </div>
-
-    <div class="error fullrow" id="formError" role="alert"></div>
-    <div class="fullrow"><button type="submit" class="submit" id="makeRequest">Submit request</button>
-    <p class="hint" style="margin-top:8px;text-align:center">One button — that's the whole send. Submitting delivers it to <b>Hospitable</b>, <b>Nestled's email</b>, and the <b>owner inbox</b> all at once, so it can't get missed. This form has <b>no approval on it</b> — Nestled decides separately.</p></div>
-
     <!-- COMPLETED REQUEST — requester side ends here. No approval controls. -->
     <div class="output hidden fullrow" id="requestOutput">
       <h3>✓ Request submitted</h3>
       <p class="sub">One tap sent it everywhere it needs to go — so it can't get missed. Nothing is approved here; the decision happens on Nestled's side only.</p>
+      <p class="submitted-when" id="submittedWhen"></p>
       <ul class="bullets" id="bulletList"></ul>
       <div class="btn-row">
         <button type="button" class="btn" id="resetForm">Start a new one</button>
       </div>
       <div class="sent-note"><b>Sent to all of these automatically:</b> ① Hospitable (thread / task) ② Email to Nestled ③ Owner inbox copy, routed by Make.com. <b>Then it waits</b> — the decision comes back from Nestled's side referencing your <b>request number</b> (top bullet). Keep that number.</div>
     </div>
-
     <!-- NOT SENT — shown only when the POST to Make fails. No delivery is claimed here. -->
     <div class="send-fail hidden fullrow" id="sendFail" role="alert">
       <h3>✕ Not sent — try again</h3>
@@ -526,7 +576,11 @@
         <button type="submit" class="btn primary" id="retrySend">Try again</button>
       </div>
     </div>
-
+  </div>
+  <div class="submit-bar">
+    <div class="error" id="formError" role="alert"></div>
+    <button type="submit" class="submit" id="makeRequest">Submit request</button>
+    <p class="submit-note">Sends to Nestled — nothing is ordered or spent from this form.</p>
   </div>
   </form>
   </div><!-- /requesterView -->
@@ -619,6 +673,61 @@
 <script>
 (function(){
   var state = { role:"Housekeeping", property:"", topic:"", subtype:"", decision:"", detailed:false, supply:false, priority:"", urgency:"", selectedRoom:"" };
+  /* ---------- Accordion — 4 sections, one open at a time ---------- */
+  function openAccSection(sec){
+    if(!sec) return;
+    document.querySelectorAll(".acc").forEach(function(s){
+      var open = s === sec;
+      s.classList.toggle("open", open);
+      var h = s.querySelector(".acc-head");
+      if(h) h.setAttribute("aria-expanded", open ? "true" : "false");
+      var b = s.querySelector(".acc-body");
+      if(b) b.classList.toggle("hidden", !open);
+    });
+  }
+  function closeAccSection(sec){
+    if(!sec) return;
+    sec.classList.remove("open");
+    var h = sec.querySelector(".acc-head");
+    if(h) h.setAttribute("aria-expanded", "false");
+    var b = sec.querySelector(".acc-body");
+    if(b) b.classList.add("hidden");
+  }
+  document.querySelectorAll(".acc-head").forEach(function(h){
+    h.addEventListener("click", function(){
+      var sec = h.closest(".acc");
+      if(!sec) return;
+      if(sec.classList.contains("open")) closeAccSection(sec);
+      else openAccSection(sec);
+      if(sec.id === "supplyZone") state.supply = true;
+    });
+  });
+  var firstAcc = document.querySelector(".acc");
+  if(firstAcc) openAccSection(firstAcc);
+  function sectionDone(n){
+    if(n === 1) return !!(state.property && nameDone());
+    if(n === 2) return !!(state.topic && reportStarted() && state.priority && state.urgency);
+    if(n === 3){
+      if(typeof anySupplyStatus === "function" && anySupplyStatus()) return true;
+      if(state.selectedRoom) return true;
+      var sn = document.getElementById("supplyNotes");
+      if(sn && sn.value.trim()) return true;
+      var oi = document.getElementById("otherItemName");
+      if(oi && oi.value.trim()) return true;
+      if(typeof photoData !== "undefined" && photoData.supplies.length) return true;
+      return false;
+    }
+    if(n === 4){
+      var dt = document.getElementById("damageType");
+      var dr = document.getElementById("damageRoom");
+      var ds = document.getElementById("damageSeverity");
+      if((dt && dt.value) || (dr && dr.value) || (ds && ds.value)) return true;
+      if(typeof photoData !== "undefined" && (photoData.property.length || photoData.damage.length)) return true;
+      return false;
+    }
+    return false;
+  }
+
 
   /* Sub-types — data-driven and extendable: add a word here and it appears as a chip.
      Keyed by request type; shown only after the parent type/category is picked. */
@@ -685,6 +794,8 @@
   function advanceTo(id, focusEl){
     var el = document.getElementById(id);
     if(!el) return;
+    var acc = el.closest ? el.closest(".acc") : null;
+    if(acc) openAccSection(acc);
     /* One-screen layout: don't yank the page around. Only scroll if the
        target is actually out of view, and only just enough to show it. */
     setTimeout(function(){
@@ -729,8 +840,12 @@
     if(state.topic) done++;
     if(reportStarted()) done++;
     if(state.priority && state.urgency) done++;
-    document.getElementById("progBar").style.width = (done/5*100) + "%";
-    document.getElementById("progText").textContent = done + " of 5 required lines done";
+    var secsDone = [sectionDone(1), sectionDone(2), sectionDone(3), sectionDone(4)];
+    var sdCount = 0;
+    secsDone.forEach(function(x){ if(x) sdCount++; });
+    document.getElementById("progBar").style.width = (sdCount/4*100) + "%";
+    document.getElementById("progText").textContent = sdCount + " of 4 sections done";
+    document.querySelectorAll(".acc").forEach(function(s, i){ s.classList.toggle("done", !!secsDone[i]); });
     var wl = document.getElementById("line-what");
     if(wl) wl.classList.toggle("done", reportStarted());
     updateChoices();
@@ -902,6 +1017,11 @@
     if(propertyList.classList.contains("hidden")){ renderPropertyList(); openList(propertyList, propertySelect); propertySelect.focus({preventScroll:true}); }
     else closeList(propertyList, propertySelect);
   });
+  var propertyField = document.querySelector("#propertyPicker .picker-field");
+  if(propertyField) propertyField.addEventListener("click", function(ev){
+    if(ev.target.closest(".picker-caret")) return;
+    renderPropertyList(); openList(propertyList, propertySelect);
+  });
   renderProperties();
 
   /* Line 2 — name picker: roster for the tapped role, searchable.
@@ -979,6 +1099,11 @@
     if(nameList.classList.contains("hidden")){ renderNameList(); openList(nameList, nameInput); nameInput.focus({preventScroll:true}); }
     else closeList(nameList, nameInput);
   });
+  var nameField = document.querySelector("#namePicker .picker-field");
+  if(nameField) nameField.addEventListener("click", function(ev){
+    if(ev.target.closest(".picker-caret")) return;
+    renderNameList(); openList(nameList, nameInput);
+  });
 
   /* Box 2 — role dropdown (under the name) → roster in the name picker */
   document.getElementById("roleSelect").addEventListener("change", function(){
@@ -1038,6 +1163,50 @@
     if(requestText.value.trim() && !state.priority) advanceTo("line-priority");
   });
 
+  /* ---------- Extra items — one submission can carry several needs ---------- */
+  var ITEM_CATEGORIES = ["", "Linen", "Maintenance", "Damage", "Guest Request", "Supplies", "Other"];
+  function renumberExtraItems(){
+    document.querySelectorAll(".extra-item").forEach(function(b, i){
+      var h = b.querySelector(".item-head b");
+      if(h) h.textContent = "Item " + (i + 2);
+    });
+  }
+  document.getElementById("addItemBtn").addEventListener("click", function(){
+    var box = document.getElementById("extraItems");
+    if(!box) return;
+    var row = document.createElement("div");
+    row.className = "item-row extra-item";
+    var opts = ITEM_CATEGORIES.map(function(c){
+      return '<option value="' + c + '">' + (c ? c : "▾ Tap to choose…") + '</option>';
+    }).join("");
+    row.innerHTML = '<div class="item-head"><b>Item</b><button type="button" class="rm">Remove</button></div>'
+      + '<label>Category</label><select class="xi-cat" aria-label="Category">' + opts + '</select>'
+      + '<label>What do you need?</label><textarea class="xi-what" rows="2" placeholder="Example: Extra towels for the master bath"></textarea>'
+      + '<label>Details — anything specific?</label><textarea class="xi-details" rows="2" placeholder="Example: Two bath towels and a hand towel"></textarea>';
+    row.querySelector(".rm").addEventListener("click", function(){
+      row.remove();
+      renumberExtraItems();
+    });
+    box.appendChild(row);
+    renumberExtraItems();
+    var w = row.querySelector(".xi-what");
+    if(w) w.focus({preventScroll:true});
+  });
+  function collectItems(){
+    var items = [];
+    var d1 = document.getElementById("itemDetails");
+    items.push({ category: state.topic, what: requestText.value.trim(), details: d1 ? d1.value.trim() : "" });
+    document.querySelectorAll(".extra-item").forEach(function(b){
+      var whatEl = b.querySelector(".xi-what");
+      var what = whatEl ? whatEl.value.trim() : "";
+      if(!what) return; /* untouched extra blocks are dropped silently */
+      var catEl = b.querySelector(".xi-cat");
+      var detEl = b.querySelector(".xi-details");
+      items.push({ category: catEl ? catEl.value : "", what: what, details: detEl ? detEl.value.trim() : "" });
+    });
+    return items;
+  }
+
   /* Box 5 — priority + urgency dropdowns, side by side;
      the box is done only when both are picked */
   function priorityDone(){ setDone("line-priority", !!(state.priority && state.urgency)); updateChoices(); }
@@ -1061,20 +1230,12 @@
     if(state.detailed){ setSupply(true); advanceTo("detailPanel"); }
   });
 
-  /* Supply Form — separate section. Opens on its own toggle, when the
-     Supplies category is picked, and when the detailed form opens. */
-  var supplyToggle = document.getElementById("supplyToggle");
-  var supplyPanel = document.getElementById("supplyPanel");
+  /* Supplies — accordion section 3. Opens when the Supplies category
+     is picked and when the detailed form opens. */
   function setSupply(open){
     state.supply = !!open;
-    supplyPanel.classList.toggle("hidden", !state.supply);
-    supplyToggle.setAttribute("aria-expanded", state.supply ? "true" : "false");
-    document.getElementById("supplyChev").textContent = state.supply ? "−" : "+";
+    if(state.supply) openAccSection(document.getElementById("supplyZone"));
   }
-  supplyToggle.addEventListener("click", function(){
-    setSupply(!state.supply);
-    if(state.supply) advanceTo("supplyPanel");
-  });
   document.getElementById("supplyJumpBtn").addEventListener("click", function(){
     setSupply(true);
     advanceTo("supplyZone");
@@ -1188,6 +1349,7 @@
         }
       });
       if(count) count.textContent = photoData[key].length ? (photoData[key].length + (photoData[key].length === 1 ? " photo added" : " photos added")) : "";
+      updateProgress();
     });
   }
   wirePhotos("supplyPhotoInput", "supplyThumbs", "supplyPhotoCount", "supplies");
@@ -1217,6 +1379,12 @@
   if(oqEl) oqEl.addEventListener("change", renderCart);
   var dtEl = document.getElementById("damageType");
   if(dtEl) dtEl.addEventListener("change", updateProgress);
+  var drEl = document.getElementById("damageRoom");
+  if(drEl) drEl.addEventListener("change", updateProgress);
+  var dsEl = document.getElementById("damageSeverity");
+  if(dsEl) dsEl.addEventListener("change", updateProgress);
+  var snEl = document.getElementById("supplyNotes");
+  if(snEl) snEl.addEventListener("input", updateProgress);
 
   function fmtDate(v){
     if(!v) return "";
@@ -1341,12 +1509,12 @@
     if(sending) return;
     var err = document.getElementById("formError");
     var missing = [], firstMissing = "";
-    if(!state.property){ missing.push("Box 1 — pick the house"); firstMissing = firstMissing || "line-property"; }
-    if(!nameDone()){ missing.push("Box 2 — pick or type your name"); firstMissing = firstMissing || "line-name"; }
-    if(!state.topic){ missing.push("Box 3 — choose what you're reporting"); firstMissing = firstMissing || "line-category"; }
-    if(!reportStarted()){ missing.push("Box 4 — write one short line, or fill in the supply counts / damage below"); firstMissing = firstMissing || "line-what"; }
-    if(!state.priority){ missing.push("Box 5 — choose High, Medium, or Low"); firstMissing = firstMissing || "line-priority"; }
-    if(!state.urgency){ missing.push("Box 5 — choose when it's needed: today, tomorrow, or this week"); firstMissing = firstMissing || "line-priority"; }
+    if(!state.property){ missing.push("pick the house"); firstMissing = firstMissing || "line-property"; }
+    if(!nameDone()){ missing.push("pick or type your name"); firstMissing = firstMissing || "line-name"; }
+    if(!state.topic){ missing.push("choose a category"); firstMissing = firstMissing || "line-category"; }
+    if(!reportStarted()){ missing.push("write one short line, or fill in the supplies / damage"); firstMissing = firstMissing || "line-what"; }
+    if(!state.priority){ missing.push("choose High, Medium, or Low"); firstMissing = firstMissing || "line-priority"; }
+    if(!state.urgency){ missing.push("choose when it's needed: today, tomorrow, or this week"); firstMissing = firstMissing || "line-priority"; }
     if(missing.length){
       err.textContent = "Almost there — just: " + missing.join(" · ") + ".";
       err.classList.add("show");
@@ -1357,6 +1525,8 @@
 
     if(!pendingReqNo) pendingReqNo = makeReqNo(state.role);
     preview.reqNo = pendingReqNo;
+    var items = collectItems();
+    var supplyNotes = document.getElementById("supplyNotes").value.trim();
     var bullets = [];
     function bullet(label, value){ bullets.push({label:label, value:value}); }
     bullet("Request #", preview.reqNo);
@@ -1369,6 +1539,9 @@
       bullet("At a glance", (subtypeKey() || state.topic) + " + " + state.property + " + " + state.subtype);
     }
     if(requestText.value.trim()) bullet("What I need", requestText.value.trim());
+    items.forEach(function(it, idx){
+      bullet("Item " + (idx + 1), (it.category || "—") + (it.what ? " — " + it.what : "") + (it.details ? " — Details: " + it.details : ""));
+    });
     bullet("Priority", state.priority);
     bullet("Urgency", urgencyText());
     var amt = amountInput.value.trim();
@@ -1394,6 +1567,7 @@
       if(oiName) bullet("Supply — Other item", oiName + " — added to Walmart ready cart");
       if(!state.selectedRoom && !markedSupplies.length && !oiName) bullet("Supply — Items", "Supply Form opened — no counts filled in");
     }
+    if(supplyNotes) bullet("Supply notes", supplyNotes);
     /* Damage — its own lines, never mixed into the supply lines */
     var dType = document.getElementById("damageType").value;
     var dRoom = document.getElementById("damageRoom").value;
@@ -1430,8 +1604,20 @@
     if(supplyLines.length) detailBlock += "Supply counts — " + state.property + ":\n" + supplyLines.map(function(l){ return "- " + l; }).join("\n");
     if(cartLines.length) detailBlock += (detailBlock ? "\n\n" : "") + "Walmart ready cart — waits for approval, nothing ordered:\n" + cartLines.map(function(l){ return "- " + l; }).join("\n");
     var typedText = requestText.value.trim();
-    var fullMessage = typedText + (detailBlock ? (typedText ? "\n\n" : "") + detailBlock : "");
+    var itemsBlock = "";
+    if(items.length > 1 || (items[0] && items[0].details)){
+      itemsBlock = "Items:\n" + items.map(function(it, idx){
+        return (idx + 1) + ". " + (it.category || "—") + (it.what ? " — " + it.what : "") + (it.details ? " — Details: " + it.details : "");
+      }).join("\n");
+    }
+    var msgParts = [];
+    if(typedText) msgParts.push(typedText);
+    if(itemsBlock) msgParts.push(itemsBlock);
+    if(detailBlock) msgParts.push(detailBlock);
+    if(supplyNotes) msgParts.push("Supply notes: " + supplyNotes);
+    var fullMessage = msgParts.join("\n\n");
 
+    var submittedAt = new Date();
     var payload = {
       request_number: preview.reqNo,
       role: state.role,
@@ -1447,12 +1633,14 @@
       estimated_cost: amt || "",
       priority: state.priority,
       urgency: state.urgency,
+      items: items,
+      supply_notes: supplyNotes,
       supplies: markedSupplies,
       other_item: oiName,
       walmart_cart: currentCart,
       damage: (dType || photoData.damage.length) ? { type: dType, room: dRoom, severity: dSev } : null,
       photos: { supplies: photoData.supplies, property: photoData.property, damage: photoData.damage },
-      submitted_at: new Date().toISOString()
+      submitted_at: submittedAt.toISOString()
     };
 
     /* Live send — the delivered confirmation below is shown ONLY after
@@ -1490,6 +1678,12 @@
     submitBtn.disabled = false;
     submitBtn.textContent = state.detailed ? "Submit detailed request" : "Submit request";
 
+    var sw = document.getElementById("submittedWhen");
+    if(sw){
+      try{
+        sw.textContent = "Submitted " + submittedAt.toLocaleDateString([], {weekday:"long", month:"short", day:"numeric", year:"numeric"}) + " at " + submittedAt.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+      }catch(e){ sw.textContent = "Submitted " + submittedAt.toString(); }
+    }
     var ul = document.getElementById("bulletList");
     ul.innerHTML = "";
     bullets.forEach(function(bl){
