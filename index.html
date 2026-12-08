@@ -532,7 +532,10 @@
             <div><label for="damageType">What kind</label><select id="damageType"><option value="">▾ Choose…</option><option>Stain</option><option>Broken item</option><option>Crack or chip</option><option>Wall / paint damage</option><option>Leak / water</option><option>Appliance not working</option><option>Other damage</option></select></div>
             <div><label for="damageSeverity">How bad</label><select id="damageSeverity"><option value="">▾ Choose…</option><option>Can wait</option><option>Fix before next guest</option><option>Urgent — affects the stay</option></select></div>
           </div>
-          <div style="margin-bottom:10px"><label class="plabel" for="damageRoom">Where</label><select id="damageRoom"><option value="">▾ Where is it?</option></select></div>
+          <div class="pair" style="margin-bottom:10px">
+            <div><label class="plabel" for="damageRoom">Where</label><select id="damageRoom"><option value="">▾ Where is it?</option></select></div>
+            <div><label class="plabel" for="damageCause">What caused it</label><select id="damageCause"><option value="">▾ Choose…</option><option>This guest</option><option>A previous guest</option><option>Housekeeper</option><option>Wear and tear</option></select></div>
+          </div>
           <label class="photo-btn" for="damagePhotoInput">+ Add damage photos</label>
           <input type="file" id="damagePhotoInput" accept="image/*" multiple class="hidden" />
           <div class="thumbs" id="damageThumbs"></div>
@@ -721,7 +724,8 @@
       var dt = document.getElementById("damageType");
       var dr = document.getElementById("damageRoom");
       var ds = document.getElementById("damageSeverity");
-      if((dt && dt.value) || (dr && dr.value) || (ds && ds.value)) return true;
+      var dc = document.getElementById("damageCause");
+      if((dt && dt.value) || (dr && dr.value) || (ds && ds.value) || (dc && dc.value)) return true;
       if(typeof photoData !== "undefined" && (photoData.property.length || photoData.damage.length)) return true;
       return false;
     }
@@ -1384,6 +1388,8 @@
   if(drEl) drEl.addEventListener("change", updateProgress);
   var dsEl = document.getElementById("damageSeverity");
   if(dsEl) dsEl.addEventListener("change", updateProgress);
+  var dcEl = document.getElementById("damageCause");
+  if(dcEl) dcEl.addEventListener("change", updateProgress);
   var snEl = document.getElementById("supplyNotes");
   if(snEl) snEl.addEventListener("input", updateProgress);
 
@@ -1574,8 +1580,9 @@
     var dType = document.getElementById("damageType").value;
     var dRoom = document.getElementById("damageRoom").value;
     var dSev = document.getElementById("damageSeverity").value;
-    if(dType || photoData.damage.length){
-      bullet("Damage", (dType || "Damage reported") + (dRoom ? " — " + dRoom : "") + (dSev ? " — " + dSev : ""));
+    var dCause = document.getElementById("damageCause").value;
+    if(dType || dCause || photoData.damage.length){
+      bullet("Damage", (dType || "Damage reported") + (dRoom ? " — " + dRoom : "") + (dSev ? " — " + dSev : "") + (dCause ? " — Caused by: " + dCause : ""));
     }
     if(photoData.supplies.length) bullet("Supplies photos", photoData.supplies.length + " taken — " + photoData.supplies.join(", "));
     if(photoData.property.length) bullet("Property photos", photoData.property.length + " taken — " + photoData.property.join(", "));
@@ -1605,6 +1612,7 @@
     var detailBlock = "";
     if(supplyLines.length) detailBlock += "Supply counts — " + state.property + ":\n" + supplyLines.map(function(l){ return "- " + l; }).join("\n");
     if(cartLines.length) detailBlock += (detailBlock ? "\n\n" : "") + "Walmart ready cart — waits for approval, nothing ordered:\n" + cartLines.map(function(l){ return "- " + l; }).join("\n");
+    if(dType || dCause || photoData.damage.length) detailBlock += (detailBlock ? "\n\n" : "") + "Damage — " + (dType || "Damage reported") + (dRoom ? " — " + dRoom : "") + (dSev ? " — " + dSev : "") + (dCause ? " — Caused by: " + dCause : "");
     var typedText = requestText.value.trim();
     var itemsBlock = "";
     if(items.length > 1 || (items[0] && items[0].details)){
@@ -1640,7 +1648,7 @@
       supplies: markedSupplies,
       other_item: oiName,
       walmart_cart: currentCart,
-      damage: (dType || photoData.damage.length) ? { type: dType, room: dRoom, severity: dSev } : null,
+      damage: (dType || dCause || photoData.damage.length) ? { type: dType, room: dRoom, severity: dSev, cause: dCause } : null,
       photos: { supplies: photoData.supplies, property: photoData.property, damage: photoData.damage },
       submitted_at: submittedAt.toISOString()
     };
