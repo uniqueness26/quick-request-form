@@ -577,7 +577,7 @@
       </div>
     </div>
   </div>
-  <div class="submit-bar">
+  <div class="submit-bar" id="submitBar">
     <div class="error" id="formError" role="alert"></div>
     <button type="submit" class="submit" id="makeRequest">Submit request</button>
     <p class="submit-note">Sends to Nestled — nothing is ordered or spent from this form.</p>
@@ -817,6 +817,7 @@
       var k = p.getAttribute("data-k"); var v = map[k];
       p.textContent = labels[k] + ": " + (v || "—");
       p.classList.toggle("on", !!v);
+      p.classList.toggle("hidden", !v);
     });
     [["roleSelect",state.role],["topicSelect",state.topic],["prioritySelect",state.priority],["urgencySelect",state.urgency]].forEach(function(pair){
       var el = document.getElementById(pair[0]); if(el) el.classList.toggle("has-value", !!pair[1]);
@@ -1428,6 +1429,7 @@
   var pendingReqNo = "";
   var sending = false;
   var lastSendFailed = false;
+  var submittedDone = false;
   var preview = { reqNo:"HK-261101-2130-01-157", name:"Katia Stevens", role:"Housekeeping", property:"KG — The Simple Spot", topic:"Maintenance", subtype:"General Repair", amount:"50", priority:"Medium", neededBy:"This week" };
 
   /* Number convention: [TYPE]-[YYMMDD]-[HHMM]-[same-minute sequence]-157
@@ -1506,7 +1508,7 @@
 
   document.getElementById("fastForm").addEventListener("submit", async function(ev){
     ev.preventDefault();
-    if(sending) return;
+    if(sending || submittedDone) return;
     var err = document.getElementById("formError");
     var missing = [], firstMissing = "";
     if(!state.property){ missing.push("pick the house"); firstMissing = firstMissing || "line-property"; }
@@ -1528,7 +1530,7 @@
     var items = collectItems();
     var supplyNotes = document.getElementById("supplyNotes").value.trim();
     var bullets = [];
-    function bullet(label, value){ bullets.push({label:label, value:value}); }
+    function bullet(label, value, displayValue){ bullets.push({label:label, value:value, displayValue:displayValue}); }
     bullet("Request #", preview.reqNo);
     bullet("Request", state.role + (state.detailed ? " — detailed" : "") + (state.supply ? " — with Supply Form" : ""));
     bullet("Name", nameInput.value.trim());
@@ -1581,7 +1583,7 @@
     /* Walmart ready cart — rides with the request, waits for approval */
     renderCart();
     if(currentCart.length){
-      bullet("Walmart ready cart", currentCart.map(function(c){ return "×" + c.qty + " " + c.pick; }).join("; ") + " — economical brands only, waits for approval before ordering");
+      bullet("Walmart ready cart", currentCart.map(function(c){ return "×" + c.qty + " " + c.pick; }).join("; ") + " — economical brands only, waits for approval before ordering", currentCart.map(function(c){ return "×" + c.qty + " " + c.item; }).join("; ") + " — waits for approval before ordering");
     }
     bullet("Sent", nowStamp());
     bullet("Delivered to", "Hospitable · Email to Nestled · Owner inbox — all at once");
@@ -1674,9 +1676,11 @@
       return;
     }
     sending = false;
+    submittedDone = true;
     pendingReqNo = "";
-    submitBtn.disabled = false;
-    submitBtn.textContent = state.detailed ? "Submit detailed request" : "Submit request";
+    submitBtn.disabled = true;
+    var submitBar = document.getElementById("submitBar");
+    if(submitBar) submitBar.classList.add("hidden");
 
     var sw = document.getElementById("submittedWhen");
     if(sw){
@@ -1689,7 +1693,7 @@
     bullets.forEach(function(bl){
       var li = document.createElement("li");
       var b = document.createElement("b"); b.textContent = bl.label + ":";
-      var sp = document.createElement("span"); sp.className = "wrap-txt"; sp.textContent = bl.value;
+      var sp = document.createElement("span"); sp.className = "wrap-txt"; sp.textContent = bl.displayValue || bl.value;
       li.appendChild(b); li.appendChild(sp); ul.appendChild(li);
     });
     updateOwnerPreview(bullets, amt);
